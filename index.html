@@ -175,7 +175,7 @@
               </span>
             </div>
             <p class="text-[11px] text-slate-400 flex items-center gap-2 flex-wrap">
-              <span>只顯示場上名單、下一場準備預告與個人場次查詢（唯讀無法誤改排點）</span>
+              <span>即時顯示場上名單與下一場準備預告（唯讀模式・歡迎加入 LINE 群組）</span>
               <span id="viewer-last-updated" class="text-cyan-300/80 font-semibold"></span>
             </p>
           </div>
@@ -233,24 +233,29 @@
         </div>
       </section>
 
-      <!-- Viewer Section 3: Personal Games Played Lookup (Read-Only) -->
-      <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
-          <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
-              <i class="fa-solid fa-magnifying-glass text-cyan-400"></i>
-              個人已打場次查詢
-            </h2>
-            <p class="text-[11px] text-slate-400 mt-0.5">請輸入您的姓名查詢個人今日已打場次與目前狀態（不公開顯示全員場次）</p>
+      <!-- Viewer Section 3: LINE Group Invite Banner -->
+      <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 border border-[#06C755]/40 rounded-2xl p-5 sm:p-7 shadow-xl">
+        <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
+          <div class="bg-white p-3.5 rounded-2xl shadow-xl w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center relative overflow-hidden shrink-0">
+            <div id="viewer-line-qr-container" class="w-full h-full flex items-center justify-center"></div>
           </div>
-          <div class="relative w-full sm:w-64">
-            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-            <input id="viewer-player-search" type="text" oninput="renderViewerMode()" placeholder="輸入姓名查詢場次..."
-              class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-8 pr-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
+          <div class="text-center md:text-left space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06C755]/20 border border-[#06C755]/40 text-[#06C755] text-xs font-extrabold">
+              <i class="fa-brands fa-line text-base"></i> LINE 球團群組邀請
+            </div>
+            <h2 class="text-lg sm:text-2xl font-black text-white">歡迎球友加入貓貓羽球 LINE 群組！</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
+              很高興今天跟大家一起打球！歡迎打開手機 LINE 掃描行動條碼（或截圖後於 LINE 掃碼讀取），加入我們的球團群組，隨時掌握每週開團報名與最新場次資訊！
+            </p>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1 text-[11px] font-bold">
+              <span class="px-2.5 py-1 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200">
+                📱 手機觀看可先截圖再用 LINE 掃描
+              </span>
+              <span class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+                🏸 歡迎新朋友與固定球友加入交流
+              </span>
+            </div>
           </div>
-        </div>
-        <div id="viewer-players-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          <!-- Rendered by JS -->
         </div>
       </section>
     </div>
@@ -1718,6 +1723,7 @@
     let firebaseSyncState = 'IDLE'; // 'IDLE' | 'SYNCING' | 'OK' | 'ERROR' | 'OFF'
     let viewerLastSyncTime = null;
     let viewerRoomNotFound = false;
+    let viewerRenderedQrKey = null;
 
     const DEFAULT_CAT_SVG = `
       <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2151,6 +2157,7 @@
         noviceMaxLevel: Number(state.noviceMaxLevel) || 4,
         currentHourFilter: state.currentHourFilter || 'ALL',
         shuttlesUsed: Number(state.shuttlesUsed) || 0,
+        customQrDataUrl: (typeof state.customQrDataUrl === 'string' && state.customQrDataUrl.length > 0 && state.customQrDataUrl.length < 300000) ? state.customQrDataUrl : null,
         players: (state.players || []).map(p => ({
           id: p.id,
           name: p.name,
@@ -2215,6 +2222,7 @@
       if (typeof data.noviceMaxLevel === 'number') state.noviceMaxLevel = data.noviceMaxLevel;
       if (typeof data.currentHourFilter === 'string') state.currentHourFilter = data.currentHourFilter;
       if (Array.isArray(data.matchLogs)) state.matchLogs = data.matchLogs;
+      state.customQrDataUrl = (typeof data.customQrDataUrl === 'string' && data.customQrDataUrl) ? data.customQrDataUrl : null;
     }
 
     function scheduleCloudSync(immediate = false) {
@@ -2599,11 +2607,23 @@
       }
     }
 
+    function renderViewerLineQr() {
+      const container = document.getElementById('viewer-line-qr-container');
+      if (!container) return;
+      const nextKey = state.customQrDataUrl || 'DEFAULT_6793';
+      if (viewerRenderedQrKey === nextKey && container.innerHTML.trim() !== '') return;
+      viewerRenderedQrKey = nextKey;
+      if (state.customQrDataUrl) {
+        container.innerHTML = `<img src="${state.customQrDataUrl}" alt="LINE群組QR" class="w-full h-full object-contain" />`;
+      } else {
+        container.innerHTML = `<img src="./6793.jpg" alt="LINE群組QR (6793.jpg)" class="w-full h-full object-contain" onerror="this.onerror=null; this.parentElement.innerHTML=generateLineQrSvg();" />`;
+      }
+    }
+
     function renderViewerMode() {
       const emptyBanner = document.getElementById('viewer-empty-room-banner');
       const courtsGrid = document.getElementById('viewer-courts-grid');
       const prepGrid = document.getElementById('viewer-prep-grid');
-      const playersGrid = document.getElementById('viewer-players-grid');
       const lastUpdatedEl = document.getElementById('viewer-last-updated');
 
       if (lastUpdatedEl) {
@@ -2759,63 +2779,8 @@
         }).join('');
       }
 
-      // 3. Read-Only Personal Games Played Lookup (Require Name Search — Hide Full Roster Game Counts)
-      if (playersGrid) {
-        const searchVal = (document.getElementById('viewer-player-search')?.value || '').trim().toLowerCase();
-        if (!searchVal) {
-          playersGrid.innerHTML = `
-            <div class="col-span-full text-center py-6 px-4 bg-slate-950/60 border border-dashed border-slate-800 rounded-xl space-y-1">
-              <div class="text-xs font-bold text-cyan-300"><i class="fa-solid fa-magnifying-glass mr-1.5"></i>請在上方輸入您的姓名查詢個人場次</div>
-              <p class="text-[11px] text-slate-400">為保護球友隱私，看板預設不公開所有人已打場次列表；輸入姓名後僅顯示符合球友的個人場次與目前狀態。</p>
-            </div>
-          `;
-          return;
-        }
-
-        const visiblePlayers = (state.players || []).filter(p => {
-          if (!p.checkedIn) return false;
-          return (p.name || '').toLowerCase().includes(searchVal);
-        });
-
-        if (visiblePlayers.length === 0) {
-          playersGrid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-500">找不到姓名包含「${escapeHTML(searchVal)}」的已報到球友</div>`;
-        } else {
-          playersGrid.innerHTML = visiblePlayers.map(p => {
-            const loc = getPlayerLocation(p.id);
-            const lvInfo = getLevelBadgeInfo(p.level);
-            let badgeHTML = '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">場下待命中</span>';
-            if (p.resting) {
-              badgeHTML = '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">🏁 今日已結束</span>';
-            } else if (p.tempBreak) {
-              badgeHTML = '<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 text-[10px] font-bold">☕ 暫休中</span>';
-            } else if (loc.status === 'COURT') {
-              badgeHTML = `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-extrabold">${loc.label}</span>`;
-            } else if (loc.status === 'PREP') {
-              badgeHTML = `<span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[10px] font-extrabold">${loc.label}（準備熱身）</span>`;
-            }
-
-            return `
-              <div onclick="openHistoryModal('${p.id}')"
-                   class="bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-cyan-500/40 rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer transition">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="font-extrabold text-sm text-white truncate">${escapeHTML(p.name)}${renderSubtleFemaleMark(p)}</span>
-                    <span class="text-[10px] px-1.5 py-0.2 rounded border font-bold ${lvInfo.classes}">${lvInfo.label}</span>
-                    ${isHostPlayer(p) ? '<span class="text-[10px] text-amber-300 font-bold">👑團主</span>' : `<span class="text-[10px] text-slate-400">${p.timeSlot}</span>`}
-                  </div>
-                  <div class="mt-1">${badgeHTML}</div>
-                </div>
-                <div class="shrink-0 text-right">
-                  <div class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-black text-xs">
-                    已打 ${p.games || 0} 場
-                  </div>
-                  <div class="text-[10px] text-slate-500 mt-0.5">點看同場紀錄</div>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-      }
+      // 3. Render LINE Group Invite QR Code
+      renderViewerLineQr();
     }
 
     function openIconModal() {
@@ -6721,6 +6686,7 @@
     }
 
     function openHistoryModal(playerId) {
+      if (isViewerMode) return;
       const p = getPlayerById(playerId);
       if (!p) return;
       const lvInfo = getLevelBadgeInfo(p.level);
