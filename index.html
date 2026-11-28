@@ -157,20 +157,24 @@
   <!-- ================= READ-ONLY VIEWER MODE SHELL (?mode=viewer) ================= -->
   <div id="viewer-mode-shell" class="hidden min-h-screen flex-col bg-slate-950 text-slate-100">
     <!-- Viewer Top Header -->
-    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-cyan-500/30 px-3 sm:px-5 py-2.5 shadow-lg">
+    <header
+      class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-cyan-500/30 px-3 sm:px-5 py-2.5 shadow-lg">
       <div class="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5">
           <div id="viewer-brand-icon"
             class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center overflow-hidden border border-amber-300/60 shadow shrink-0">
-            <img src="./6796.jpg" alt="貓貓羽球" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentElement.innerHTML='🐱';" />
+            <img src="./6796.jpg" alt="貓貓羽球" class="w-full h-full object-cover"
+              onerror="this.onerror=null; this.parentElement.innerHTML='🐱';" />
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="font-black text-base sm:text-lg text-white">貓貓羽球・場邊即時看板</h1>
-              <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[11px] font-extrabold">
+              <span
+                class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[11px] font-extrabold">
                 👀 球友唯讀模式
               </span>
-              <span id="viewer-sync-status" class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-bold">
+              <span id="viewer-sync-status"
+                class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-bold">
                 ⏳ 準備連線...
               </span>
             </div>
@@ -199,7 +203,8 @@
     <!-- Viewer Main Content -->
     <div class="flex-1 max-w-[1400px] w-full mx-auto p-3 sm:p-5 space-y-5">
       <!-- Empty / Room Not Found Banner -->
-      <div id="viewer-empty-room-banner" class="hidden rounded-2xl border border-amber-500/40 bg-amber-950/20 p-5 text-center space-y-2">
+      <div id="viewer-empty-room-banner"
+        class="hidden rounded-2xl border border-amber-500/40 bg-amber-950/20 p-5 text-center space-y-2">
         <!-- Rendered by JS -->
       </div>
 
@@ -210,7 +215,7 @@
             <i class="fa-solid fa-table-tennis-paddle-ball text-emerald-400"></i>
             目前各場地比賽中名單（含即時打球計時器）
           </h2>
-          <span class="text-xs text-slate-400">系統自動即時同步</span>
+          <span id="viewer-courts-sync-hint" class="text-xs text-slate-400">系統自動即時同步</span>
         </div>
         <div id="viewer-courts-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           <!-- Rendered by JS -->
@@ -224,7 +229,8 @@
             <i class="fa-solid fa-fire-flame-curved text-amber-400"></i>
             下一場準備區預告（第 1、2 組・請快上場的球友提前熱身）
           </h2>
-          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-bold">
+          <span
+            class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-bold">
             依序遞補上場
           </span>
         </div>
@@ -234,13 +240,16 @@
       </section>
 
       <!-- Viewer Section 3: LINE Group Invite Banner -->
-      <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 border border-[#06C755]/40 rounded-2xl p-5 sm:p-7 shadow-xl">
+      <section
+        class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 border border-[#06C755]/40 rounded-2xl p-5 sm:p-7 shadow-xl">
         <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
-          <div class="bg-white p-3.5 rounded-2xl shadow-xl w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center relative overflow-hidden shrink-0">
+          <div
+            class="bg-white p-3.5 rounded-2xl shadow-xl w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center relative overflow-hidden shrink-0">
             <div id="viewer-line-qr-container" class="w-full h-full flex items-center justify-center"></div>
           </div>
           <div class="text-center md:text-left space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06C755]/20 border border-[#06C755]/40 text-[#06C755] text-xs font-extrabold">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06C755]/20 border border-[#06C755]/40 text-[#06C755] text-xs font-extrabold">
               <i class="fa-brands fa-line text-base"></i> LINE 球團群組邀請
             </div>
             <h2 class="text-lg sm:text-2xl font-black text-white">歡迎球友加入貓貓羽球 LINE 群組！</h2>
@@ -418,7 +427,8 @@
   </div>
 
   <!-- ================= MAIN WORKSPACE (IPAD PRO LANDSCAPE 12-COL GRID) ================= -->
-  <main id="master-main" class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+  <main id="master-main"
+    class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
     <!-- LEFT / CENTER AREA (7 COLUMNS ON IPAD LANDSCAPE): 3 COURTS + PREPARATION QUEUE -->
     <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-5">
@@ -509,12 +519,14 @@
                 <!-- Rendered by JS -->
               </div>
               <div class="flex items-center gap-1.5 pl-1.5 sm:border-l sm:border-slate-800">
-                <button id="special-btn-WD" onclick="openSpecialMatchHostModal('WD')" title="智慧排點：排出程度相近的女雙組合（可詢問是否加入女團主荷玉）"
+                <button id="special-btn-WD" onclick="openSpecialMatchHostModal('WD')"
+                  title="智慧排點：排出程度相近的女雙組合（可詢問是否加入女團主荷玉）"
                   class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 font-extrabold text-xs flex items-center gap-1 transition active:scale-95">
                   <span>♀</span>
                   <span>女雙排點</span>
                 </button>
-                <button id="special-btn-XD" onclick="openSpecialMatchHostModal('XD')" title="智慧排點：排出兩隊實力平衡的混雙組合（可選擇是否加入團主荷玉／雷夢）"
+                <button id="special-btn-XD" onclick="openSpecialMatchHostModal('XD')"
+                  title="智慧排點：排出兩隊實力平衡的混雙組合（可選擇是否加入團主荷玉／雷夢）"
                   class="px-2.5 py-1.5 rounded-xl bg-fuchsia-500/15 hover:bg-fuchsia-500/30 border border-fuchsia-500/40 text-fuchsia-300 font-extrabold text-xs flex items-center gap-1 transition active:scale-95">
                   <span>⚥</span>
                   <span>混雙排點</span>
@@ -1604,7 +1616,8 @@
   <div id="live-board-qr-modal"
     class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4"
     onclick="closeLiveBoardQrModal()">
-    <div class="bg-slate-900 border border-cyan-500/40 rounded-2xl max-w-lg w-full p-5 shadow-2xl max-h-[92vh] overflow-y-auto"
+    <div
+      class="bg-slate-900 border border-cyan-500/40 rounded-2xl max-w-lg w-full p-5 shadow-2xl max-h-[92vh] overflow-y-auto"
       onclick="event.stopPropagation()">
       <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-800 mb-3">
         <div>
@@ -1641,7 +1654,8 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
             <div>
               <div class="text-[11px] text-slate-400">目前 4 碼開團代碼（開啟雲端看板後，球友輸入即可連線此場次）</div>
-              <div id="live-room-code-display" class="text-3xl font-black tracking-[0.25em] text-cyan-300 mt-0.5">0000</div>
+              <div id="live-room-code-display" class="text-3xl font-black tracking-[0.25em] text-cyan-300 mt-0.5">0000
+              </div>
             </div>
             <button type="button" onclick="generateNewRoomCode()"
               class="px-3 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold transition active:scale-95">
@@ -1723,6 +1737,9 @@
     let firebaseSyncState = 'IDLE'; // 'IDLE' | 'SYNCING' | 'OK' | 'ERROR' | 'OFF'
     let viewerLastSyncTime = null;
     let viewerRoomNotFound = false;
+    let viewerSyncPaused = false;
+    let viewerNetworkError = false;
+    let viewerConnecting = false;
     let viewerRenderedQrKey = null;
 
     const DEFAULT_CAT_SVG = `
@@ -2153,6 +2170,9 @@
       return {
         roomCode: activeRoomCode,
         updatedAt: Date.now(),
+        cloudSyncEnabled: !!state.cloudSyncEnabled,
+        syncPaused: !state.cloudSyncEnabled,
+        pausedAt: state.cloudSyncEnabled ? null : Date.now(),
         noviceModeEnabled: !!state.noviceModeEnabled,
         noviceMaxLevel: Number(state.noviceMaxLevel) || 4,
         currentHourFilter: state.currentHourFilter || 'ALL',
@@ -2214,7 +2234,7 @@
         state.prepSlots = [0, 1, 2, 3, 4, 5, 6, 7].map(sIdx =>
           (data.prepSlots[sIdx] && typeof data.prepSlots[sIdx] === 'string') ? data.prepSlots[sIdx] : null
         );
-      } else {
+      } else if ('prepSlots' in data) {
         state.prepSlots = [null, null, null, null, null, null, null, null];
       }
       if (typeof data.shuttlesUsed === 'number') state.shuttlesUsed = data.shuttlesUsed;
@@ -2222,7 +2242,9 @@
       if (typeof data.noviceMaxLevel === 'number') state.noviceMaxLevel = data.noviceMaxLevel;
       if (typeof data.currentHourFilter === 'string') state.currentHourFilter = data.currentHourFilter;
       if (Array.isArray(data.matchLogs)) state.matchLogs = data.matchLogs;
-      state.customQrDataUrl = (typeof data.customQrDataUrl === 'string' && data.customQrDataUrl) ? data.customQrDataUrl : null;
+      if ('customQrDataUrl' in data) {
+        state.customQrDataUrl = (typeof data.customQrDataUrl === 'string' && data.customQrDataUrl) ? data.customQrDataUrl : null;
+      }
     }
 
     function scheduleCloudSync(immediate = false) {
@@ -2260,6 +2282,23 @@
         firebaseSyncState = 'ERROR';
       }
       updateCloudSyncStatusUI();
+    }
+
+    async function pushPauseNoticeToFirebase(roomCode) {
+      if (isViewerMode || !roomCode) return;
+      try {
+        await fetch(`${FIREBASE_DB_URL}/rooms/${roomCode}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            cloudSyncEnabled: false,
+            syncPaused: true,
+            pausedAt: Date.now()
+          })
+        });
+      } catch (err) {
+        console.warn('Firebase pause notice error:', err);
+      }
     }
 
     async function cleanupExpiredCloudRooms(maxAgeHours = 24) {
@@ -2306,10 +2345,17 @@
         cleanupExpiredCloudRooms(24);
         showToast(`✅ 已開啟雲端即時看板（房號 ${activeRoomCode}），球友可掃碼同步！`, 'success');
       } else {
+        if (firebasePushTimer) {
+          clearTimeout(firebasePushTimer);
+          firebasePushTimer = null;
+        }
         firebaseSyncState = 'OFF';
         saveState();
         updateCloudSyncStatusUI();
-        showToast('⏸ 已暫停雲端同步（目前僅在本機運作）', 'info');
+        if (activeRoomCode) {
+          pushPauseNoticeToFirebase(activeRoomCode);
+        }
+        showToast('⏸ 已暫停雲端同步（球友看板將顯示已中斷即時連線提示）', 'info');
       }
     }
 
@@ -2338,6 +2384,7 @@
     }
 
     function generateNewRoomCode() {
+      const prevCode = activeRoomCode;
       let nextCode = generateRandom4DigitCode();
       while (nextCode === activeRoomCode) {
         nextCode = generateRandom4DigitCode();
@@ -2348,6 +2395,9 @@
       updateCloudSyncStatusUI();
       saveState();
       if (state.cloudSyncEnabled) {
+        if (prevCode && prevCode !== nextCode) {
+          pushPauseNoticeToFirebase(prevCode);
+        }
         scheduleCloudSync(true);
       }
       renderLiveBoardQrModal();
@@ -2366,6 +2416,7 @@
         showToast('請輸入正確的 4 位數字開團碼（例如 8821）', 'warn');
         return;
       }
+      const prevCode = activeRoomCode;
       activeRoomCode = code;
       state.roomCode = code;
       localStorage.setItem(ROOM_CODE_STORAGE_KEY, code);
@@ -2373,6 +2424,9 @@
       updateCloudSyncStatusUI();
       saveState();
       if (state.cloudSyncEnabled) {
+        if (prevCode && prevCode !== code) {
+          pushPauseNoticeToFirebase(prevCode);
+        }
         scheduleCloudSync(true);
       }
       renderLiveBoardQrModal();
@@ -2469,7 +2523,7 @@
 
     function stopViewerSync() {
       if (viewerEventSource) {
-        try { viewerEventSource.close(); } catch (e) {}
+        try { viewerEventSource.close(); } catch (e) { }
         viewerEventSource = null;
       }
       if (viewerPollTimer) {
@@ -2478,35 +2532,42 @@
       }
     }
 
+    function applyIncomingViewerData(data) {
+      viewerConnecting = false;
+      viewerNetworkError = false;
+      if (data === null) {
+        viewerRoomNotFound = true;
+        viewerSyncPaused = false;
+        return;
+      }
+      viewerRoomNotFound = false;
+      applyCloudSnapshotToState(data);
+      const isPaused = data.syncPaused === true || data.cloudSyncEnabled === false;
+      viewerSyncPaused = isPaused;
+      if (isPaused) {
+        if (typeof data.pausedAt === 'number') {
+          viewerLastSyncTime = data.pausedAt;
+        } else if (typeof data.updatedAt === 'number' && !viewerLastSyncTime) {
+          viewerLastSyncTime = data.updatedAt;
+        }
+      } else {
+        viewerLastSyncTime = Date.now();
+      }
+    }
+
     async function fetchViewerSnapshot(roomCode) {
       if (!roomCode) return;
-      const statusEl = document.getElementById('viewer-sync-status');
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/rooms/${roomCode}.json?_t=${Date.now()}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (data === null) {
-          viewerRoomNotFound = true;
-          if (statusEl) {
-            statusEl.className = 'px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] font-extrabold';
-            statusEl.textContent = `⚠️ 找不到房間 ${roomCode}`;
-          }
-        } else {
-          viewerRoomNotFound = false;
-          applyCloudSnapshotToState(data);
-          viewerLastSyncTime = Date.now();
-          if (statusEl) {
-            statusEl.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-extrabold';
-            statusEl.textContent = `🟢 即時同步中 (房號 ${roomCode})`;
-          }
-        }
+        applyIncomingViewerData(data);
         renderViewerMode();
       } catch (err) {
         console.warn('Viewer fetch failed:', err);
-        if (statusEl) {
-          statusEl.className = 'px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-300 text-[11px] font-extrabold';
-          statusEl.textContent = '⚠️ 連線異常，重試中...';
-        }
+        viewerConnecting = false;
+        viewerNetworkError = true;
+        renderViewerMode();
       }
     }
 
@@ -2514,17 +2575,15 @@
       stopViewerSync();
       activeRoomCode = roomCode;
       viewerRoomNotFound = false;
+      viewerSyncPaused = false;
+      viewerNetworkError = false;
+      viewerConnecting = true;
       localStorage.setItem(ROOM_CODE_STORAGE_KEY, roomCode);
 
       const inputEl = document.getElementById('viewer-room-input');
       if (inputEl) inputEl.value = roomCode;
 
-      const statusEl = document.getElementById('viewer-sync-status');
-      if (statusEl) {
-        statusEl.className = 'px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-300 text-[11px] font-bold';
-        statusEl.textContent = `🔄 正在連線房號 ${roomCode}...`;
-      }
-
+      renderViewerMode();
       fetchViewerSnapshot(roomCode);
 
       if (typeof EventSource !== 'undefined') {
@@ -2535,18 +2594,27 @@
               const payload = JSON.parse(evt.data);
               if (!payload) return;
               if (payload.path === '/') {
-                if (payload.data === null) {
-                  viewerRoomNotFound = true;
-                  renderViewerMode();
-                } else if (payload.data && typeof payload.data === 'object') {
-                  viewerRoomNotFound = false;
-                  applyCloudSnapshotToState(payload.data);
-                  viewerLastSyncTime = Date.now();
-                  if (statusEl) {
-                    statusEl.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-extrabold';
-                    statusEl.textContent = `🟢 即時同步中 (房號 ${roomCode})`;
+                if (evt.type === 'put') {
+                  if (payload.data === null || (payload.data && typeof payload.data === 'object')) {
+                    applyIncomingViewerData(payload.data);
+                    renderViewerMode();
                   }
-                  renderViewerMode();
+                } else if (evt.type === 'patch' && payload.data && typeof payload.data === 'object') {
+                  applyCloudSnapshotToState(payload.data);
+                  if ('syncPaused' in payload.data || 'cloudSyncEnabled' in payload.data) {
+                    viewerConnecting = false;
+                    viewerNetworkError = false;
+                    viewerRoomNotFound = false;
+                    viewerSyncPaused = (payload.data.syncPaused === true || payload.data.cloudSyncEnabled === false);
+                    if (viewerSyncPaused && typeof payload.data.pausedAt === 'number') {
+                      viewerLastSyncTime = payload.data.pausedAt;
+                    } else if (!viewerSyncPaused) {
+                      viewerLastSyncTime = Date.now();
+                    }
+                    renderViewerMode();
+                  } else {
+                    fetchViewerSnapshot(roomCode);
+                  }
                 }
               } else {
                 fetchViewerSnapshot(roomCode);
@@ -2581,7 +2649,7 @@
       const nextUrl = getViewerShareUrl(code);
       try {
         window.history.replaceState(null, '', nextUrl);
-      } catch (e) {}
+      } catch (e) { }
       startViewerSync(code);
       showToast(`正在連線開團碼【${code}】即時看板...`, 'info');
     }
@@ -2625,28 +2693,137 @@
       const courtsGrid = document.getElementById('viewer-courts-grid');
       const prepGrid = document.getElementById('viewer-prep-grid');
       const lastUpdatedEl = document.getElementById('viewer-last-updated');
+      const statusEl = document.getElementById('viewer-sync-status');
+      const courtsSyncHintEl = document.getElementById('viewer-courts-sync-hint');
 
-      if (lastUpdatedEl) {
-        lastUpdatedEl.textContent = viewerLastSyncTime
-          ? `｜ 最後同步 ${new Date(viewerLastSyncTime).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
-          : '';
-      }
+      const isViewerDisconnected = !activeRoomCode || viewerRoomNotFound || viewerSyncPaused || viewerNetworkError;
+      const timeStr = viewerLastSyncTime
+        ? new Date(viewerLastSyncTime).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+        : '';
 
-      if (emptyBanner) {
-        if (!activeRoomCode) {
-          emptyBanner.classList.remove('hidden');
+      if (!activeRoomCode) {
+        if (statusEl) {
+          statusEl.className = 'px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-bold';
+          statusEl.textContent = '⏳ 請輸入開團碼連線';
+        }
+        if (lastUpdatedEl) {
+          lastUpdatedEl.className = 'text-cyan-300/80 font-semibold';
+          lastUpdatedEl.textContent = '';
+        }
+        if (courtsSyncHintEl) {
+          courtsSyncHintEl.className = 'text-xs text-slate-400';
+          courtsSyncHintEl.textContent = '請先輸入開團碼連線';
+        }
+        if (emptyBanner) {
+          emptyBanner.className = 'rounded-2xl border border-amber-500/40 bg-amber-950/20 p-5 text-center space-y-2';
           emptyBanner.innerHTML = `
             <div class="text-amber-300 font-black text-base"><i class="fa-solid fa-door-open mr-1.5"></i>請輸入 4 碼開團代碼連線場次</div>
             <p class="text-xs text-slate-300">請向團主詢問本次開團的 4 碼數字代碼，並於右上方輸入後按「連線」，或直接掃描團主的即時看板 QR Code。</p>
           `;
-        } else if (viewerRoomNotFound) {
-          emptyBanner.classList.remove('hidden');
+        }
+      } else if (viewerConnecting) {
+        if (statusEl) {
+          statusEl.className = 'px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-300 text-[11px] font-bold';
+          statusEl.textContent = `🔄 正在連線房號 ${activeRoomCode}...`;
+        }
+        if (lastUpdatedEl) {
+          lastUpdatedEl.className = 'text-cyan-300/80 font-semibold';
+          lastUpdatedEl.textContent = '';
+        }
+        if (courtsSyncHintEl) {
+          courtsSyncHintEl.className = 'text-xs text-slate-400';
+          courtsSyncHintEl.textContent = '正在連線同步中...';
+        }
+        if (emptyBanner) {
+          emptyBanner.className = 'hidden';
+          emptyBanner.innerHTML = '';
+        }
+      } else if (viewerNetworkError) {
+        if (statusEl) {
+          statusEl.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/70 text-rose-200 text-[11px] font-extrabold animate-pulse';
+          statusEl.textContent = '🔴 網路中斷・目前未即時連線';
+        }
+        if (lastUpdatedEl) {
+          lastUpdatedEl.className = 'text-rose-300 font-bold';
+          lastUpdatedEl.textContent = '｜ ⚠️ 網路連線異常，系統自動重試中...';
+        }
+        if (courtsSyncHintEl) {
+          courtsSyncHintEl.className = 'text-xs text-rose-400 font-extrabold';
+          courtsSyncHintEl.textContent = '⚠️ 網路連線中斷（畫面暫停更新）';
+        }
+        if (emptyBanner) {
+          emptyBanner.className = 'rounded-2xl border-2 border-rose-500/60 bg-rose-950/35 p-4 sm:p-5 text-center space-y-2 shadow-lg shadow-rose-950/40';
+          emptyBanner.innerHTML = `
+            <div class="text-rose-300 font-black text-base sm:text-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-wifi text-rose-400"></i>
+              <span>網路連線異常・目前未即時同步</span>
+            </div>
+            <p class="text-xs sm:text-sm text-rose-100/90 leading-relaxed">
+              無法取得雲端最新排點資料，請確認手機網路連線狀態，系統將持續自動重新連線。
+            </p>
+          `;
+        }
+      } else if (viewerRoomNotFound) {
+        if (statusEl) {
+          statusEl.className = 'px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] font-extrabold';
+          statusEl.textContent = `⚠️ 未連線 (找不到房間 ${activeRoomCode})`;
+        }
+        if (lastUpdatedEl) {
+          lastUpdatedEl.className = 'text-amber-300 font-bold';
+          lastUpdatedEl.textContent = '｜ ⚠️ 目前無即時連線';
+        }
+        if (courtsSyncHintEl) {
+          courtsSyncHintEl.className = 'text-xs text-amber-300 font-bold';
+          courtsSyncHintEl.textContent = '⚠️ 尚未連線至有效場次';
+        }
+        if (emptyBanner) {
+          emptyBanner.className = 'rounded-2xl border border-amber-500/40 bg-amber-950/20 p-5 text-center space-y-2';
           emptyBanner.innerHTML = `
             <div class="text-amber-300 font-black text-base"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>尚無開團碼「${escapeHTML(activeRoomCode)}」的即時資料</div>
-            <p class="text-xs text-slate-300">請確認團主端已開啟「即時看板 QR」並成功連線雲端同步，或確認 4 碼代碼是否輸入正確。</p>
+            <p class="text-xs text-slate-300">請確認團主端已開啟「即時看板 QR」並成功連線雲端同步，或確認 4 碼代碼是否輸入正確（若團主已結束並刪除房間，請向團主確認新開團碼）。</p>
           `;
-        } else {
-          emptyBanner.classList.add('hidden');
+        }
+      } else if (viewerSyncPaused) {
+        if (statusEl) {
+          statusEl.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/70 text-rose-200 text-[11px] font-extrabold animate-pulse';
+          statusEl.textContent = `🔴 雲端同步已暫停・未即時連線 (房號 ${activeRoomCode})`;
+        }
+        if (lastUpdatedEl) {
+          lastUpdatedEl.className = 'text-rose-300 font-bold';
+          lastUpdatedEl.textContent = `｜ ⚠️ 團主已暫停同步${timeStr ? `（畫面停留在 ${timeStr}）` : ''}`;
+        }
+        if (courtsSyncHintEl) {
+          courtsSyncHintEl.className = 'text-xs text-rose-400 font-extrabold';
+          courtsSyncHintEl.textContent = '⚠️ 團主已暫停雲端同步（目前畫面非即時狀態）';
+        }
+        if (emptyBanner) {
+          emptyBanner.className = 'rounded-2xl border-2 border-rose-500/60 bg-rose-950/35 p-4 sm:p-5 text-center space-y-2 shadow-lg shadow-rose-950/40';
+          emptyBanner.innerHTML = `
+            <div class="text-rose-300 font-black text-base sm:text-lg flex items-center justify-center gap-2">
+              <i class="fa-solid fa-plug-circle-xmark text-rose-400"></i>
+              <span>目前已中斷即時連線（團主已暫停雲端同步）</span>
+            </div>
+            <p class="text-xs sm:text-sm text-rose-100/90 leading-relaxed">
+              團主端目前已暫停「雲端即時看板」同步，下方場地與準備區名單<strong>並非即時最新狀態</strong>。<br class="hidden sm:inline" />
+              待團主重新開啟雲端同步後，本畫面將自動恢復即時連線，無須重新整理！
+            </p>
+          `;
+        }
+      } else {
+        if (statusEl) {
+          statusEl.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-extrabold';
+          statusEl.textContent = `🟢 即時同步中 (房號 ${activeRoomCode})`;
+        }
+        if (lastUpdatedEl) {
+          lastUpdatedEl.className = 'text-cyan-300/80 font-semibold';
+          lastUpdatedEl.textContent = timeStr ? `｜ 最後同步 ${timeStr}` : '';
+        }
+        if (courtsSyncHintEl) {
+          courtsSyncHintEl.className = 'text-xs text-slate-400';
+          courtsSyncHintEl.textContent = '系統自動即時同步';
+        }
+        if (emptyBanner) {
+          emptyBanner.className = 'hidden';
           emptyBanner.innerHTML = '';
         }
       }
@@ -2677,7 +2854,9 @@
                 </div>
                 <div class="flex items-center justify-between text-[10px] text-slate-400">
                   <span>${isHostPlayer(p) ? '👑團主' : p.timeSlot}</span>
-                  <span class="text-emerald-300/80 font-semibold">比賽中</span>
+                  ${isViewerDisconnected
+                ? '<span class="text-rose-300/80 font-semibold">同步暫停</span>'
+                : '<span class="text-emerald-300/80 font-semibold">比賽中</span>'}
                 </div>
               </div>
             `;
@@ -2691,16 +2870,18 @@
                     ${escapeHTML(court.name || `${cIdx + 1}號場`)}
                   </span>
                   ${isNoviceCourt
-                    ? `<span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-lime-400 via-emerald-400 to-teal-300 text-slate-950 font-black text-[11px]"><i class="fa-solid fa-seedling mr-0.5"></i>新手場</span>`
-                    : ''}
+              ? `<span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-lime-400 via-emerald-400 to-teal-300 text-slate-950 font-black text-[11px]"><i class="fa-solid fa-seedling mr-0.5"></i>新手場</span>`
+              : ''}
                 </div>
                 ${isFull
-                  ? `<span class="text-xs font-extrabold ${isNoviceCourt ? 'text-lime-200' : 'text-amber-300'} flex items-center gap-1.5">
-                       <span class="w-2 h-2 rounded-full ${isNoviceCourt ? 'bg-lime-300' : 'bg-amber-400'} animate-ping"></span>
-                       <span class="court-timer" data-start="${court.startTime || Date.now()}">${formatDuration(court.startTime)}</span>
-                     </span>`
-                  : `<span class="text-[11px] text-slate-400">休息 / 空場 (${activeCount}/4)</span>`
-                }
+              ? (isViewerDisconnected
+                ? `<span class="text-[11px] font-bold text-rose-300/90 flex items-center gap-1"><i class="fa-solid fa-pause text-[10px]"></i>同步已暫停</span>`
+                : `<span class="text-xs font-extrabold ${isNoviceCourt ? 'text-lime-200' : 'text-amber-300'} flex items-center gap-1.5">
+                           <span class="w-2 h-2 rounded-full ${isNoviceCourt ? 'bg-lime-300' : 'bg-amber-400'} animate-ping"></span>
+                           <span class="court-timer" data-start="${court.startTime || Date.now()}">${formatDuration(court.startTime)}</span>
+                         </span>`)
+              : `<span class="text-[11px] text-slate-400">休息 / 空場 (${activeCount}/4)</span>`
+            }
               </div>
 
               <div class="${isNoviceCourt ? 'badminton-court-novice' : 'badminton-court'} rounded-xl p-2.5 flex flex-col gap-2 relative">
@@ -2752,15 +2933,15 @@
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 ${groupPlayers.map((p, idx) => {
-                  if (!p) {
-                    return `
+            if (!p) {
+              return `
                       <div class="h-14 rounded-lg border border-dashed border-slate-700 bg-slate-900/40 flex items-center justify-center text-[11px] text-slate-500">
                         待排 (#${idx + 1})
                       </div>
                     `;
-                  }
-                  const lvInfo = getLevelBadgeInfo(p.level);
-                  return `
+            }
+            const lvInfo = getLevelBadgeInfo(p.level);
+            return `
                     <div class="h-14 rounded-lg bg-slate-900 border border-slate-700 p-2 flex flex-col justify-between">
                       <div class="flex items-center justify-between gap-1">
                         <span class="font-extrabold text-xs text-white truncate">${escapeHTML(p.name)}${renderSubtleFemaleMark(p)}</span>
@@ -2772,7 +2953,7 @@
                       </div>
                     </div>
                   `;
-                }).join('')}
+          }).join('')}
               </div>
             </div>
           `;
@@ -4733,8 +4914,8 @@
       // 把該目標準備組中原本手動放的球友（若尚未納入 allActive）也計入可用池與鎖定名單
       const existingInTargetObjs = targetGroup !== -1
         ? state.prepSlots.slice(targetGroup === 1 ? 4 : 0, (targetGroup === 1 ? 4 : 0) + 4)
-            .map(id => getPlayerById(id))
-            .filter(Boolean)
+          .map(id => getPlayerById(id))
+          .filter(Boolean)
         : [];
       const activeIdSet = new Set(pools.allActive.map(p => p.id));
       const extraFixedF = existingInTargetObjs.filter(p => !activeIdSet.has(p.id) && isFemalePlayer(p)).length;
