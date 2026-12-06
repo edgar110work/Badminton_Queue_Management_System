@@ -162,13 +162,19 @@
       <div id="viewer-rules-card"
         class="w-full max-w-md rounded-3xl border-2 border-cyan-400/70 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950 p-6 shadow-2xl shadow-cyan-950/60 transition-all duration-300 space-y-4">
         <div class="text-center space-y-2">
-          <div id="viewer-rules-badge"
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold">
-            <i class="fa-solid fa-bullhorn"></i>
-            <span>貓貓羽球・球館公約重要提醒</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="viewer-rules-badge"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold">
+              <i class="fa-solid fa-bullhorn"></i>
+              <span>貓貓羽球・球館公約重要提醒</span>
+            </div>
+            <button type="button" id="viewer-modal-rules-lang-btn" onclick="toggleViewerModalRulesLang()"
+              class="px-2.5 py-1 rounded-full bg-slate-950/70 hover:bg-slate-800 border border-white/25 text-white text-xs font-extrabold transition active:scale-95">
+              🌐 English
+            </button>
           </div>
           <h2 class="text-lg sm:text-xl font-black text-white">查看即時排點前，請確認配合以下事項</h2>
-          <p class="text-xs text-slate-300">為維護良好的打球環境與場地租借規範，請球友務必閱讀並同意配合：</p>
+          <p id="viewer-modal-rules-subtitle" class="text-xs text-slate-300">為維護良好的打球環境與場地租借規範，請球友務必閱讀並同意配合：</p>
         </div>
 
         <div class="space-y-3">
@@ -178,8 +184,8 @@
               🗑️
             </div>
             <div>
-              <div class="text-sm font-black text-white">1. 垃圾需要自行帶走</div>
-              <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+              <div id="viewer-modal-rule1-title" class="text-sm font-black text-white">1. 垃圾需要自行帶走</div>
+              <p id="viewer-modal-rule1-desc" class="text-xs text-slate-300 mt-0.5 leading-relaxed">
                 離開球場與休息區時，請務必將個人飲料瓶罐、衛生紙、球桶蓋等垃圾隨手自行帶走，切勿遺留在場內。
               </p>
             </div>
@@ -191,8 +197,8 @@
               🪑
             </div>
             <div>
-              <div class="text-sm font-black text-white">2. 折疊椅務必收起並靠牆擺放整齊</div>
-              <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+              <div id="viewer-modal-rule2-title" class="text-sm font-black text-white">2. 折疊椅務必收起並靠牆擺放整齊</div>
+              <p id="viewer-modal-rule2-desc" class="text-xs text-slate-300 mt-0.5 leading-relaxed">
                 使用完場邊折疊椅或打完球準備離場前，請務必將折疊椅收合起來，並集中靠牆擺放整齊。
               </p>
             </div>
@@ -306,18 +312,24 @@
 
       <!-- Viewer Section 2B: Venue Cleanliness & Folding Chair Reminder (Below Prep Area) -->
       <section class="bg-amber-950/25 border border-amber-500/40 rounded-2xl p-4 shadow-lg">
-        <div class="flex items-center gap-2 pb-2.5 mb-3 border-b border-amber-500/20">
-          <i class="fa-solid fa-circle-exclamation text-amber-400 text-sm"></i>
-          <h2 class="text-sm sm:text-base font-extrabold text-amber-200">
-            球館環境與離場公約提醒（請球友共同配合）
-          </h2>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-amber-500/20">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-exclamation text-amber-400 text-sm"></i>
+            <h2 class="text-sm sm:text-base font-extrabold text-amber-200">
+              球館環境與離場公約提醒（請球友共同配合）
+            </h2>
+          </div>
+          <button type="button" id="viewer-sec-rules-lang-btn" onclick="toggleViewerSectionRulesLang()"
+            class="px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-extrabold transition active:scale-95">
+            🌐 English
+          </button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="bg-slate-950/75 border border-amber-500/30 rounded-xl p-3 flex items-start gap-3">
             <span class="text-lg leading-none mt-0.5">🗑️</span>
             <div>
-              <div class="text-xs sm:text-sm font-extrabold text-white">垃圾請務必自行帶走</div>
-              <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-relaxed">
+              <div id="viewer-sec-rule1-title" class="text-xs sm:text-sm font-extrabold text-white">垃圾請務必自行帶走</div>
+              <p id="viewer-sec-rule1-desc" class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-relaxed">
                 請隨手將個人飲料杯罐、寶特瓶、衛生紙、球桶蓋等垃圾自行帶走，請勿遺留於球場或休息區。
               </p>
             </div>
@@ -325,8 +337,8 @@
           <div class="bg-slate-950/75 border border-amber-500/30 rounded-xl p-3 flex items-start gap-3">
             <span class="text-lg leading-none mt-0.5">🪑</span>
             <div>
-              <div class="text-xs sm:text-sm font-extrabold text-white">務必將折疊椅收起來靠牆擺放整齊</div>
-              <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-relaxed">
+              <div id="viewer-sec-rule2-title" class="text-xs sm:text-sm font-extrabold text-white">務必將折疊椅收起來靠牆擺放整齊</div>
+              <p id="viewer-sec-rule2-desc" class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-relaxed">
                 休息結束或打完球離開前，請務必將使用過的折疊椅收合起來，並統一靠牆擺放整齊。
               </p>
             </div>
@@ -1838,7 +1850,8 @@
     let viewerRenderedQrKey = null;
     let viewerRulesAccepted = false;
     let viewerRulesThemeIndex = 0;
-    let viewerRulesDeclineCount = 0;
+    let viewerModalRulesLang = 'zh'; // 'zh' | 'en'
+    let viewerSectionRulesLang = 'zh'; // 'zh' | 'en'
     const VIEWER_RULES_THEMES = [
       {
         card: 'w-full max-w-md rounded-3xl border-2 border-cyan-400/70 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950 p-6 shadow-2xl shadow-cyan-950/60 transition-all duration-300 space-y-4',
@@ -2789,6 +2802,84 @@
       showToast(`正在連線開團碼【${code}】即時看板...`, 'info');
     }
 
+    function renderViewerModalRulesLang() {
+      const isEn = viewerModalRulesLang === 'en';
+      const btnEl = document.getElementById('viewer-modal-rules-lang-btn');
+      const subEl = document.getElementById('viewer-modal-rules-subtitle');
+      const r1TitleEl = document.getElementById('viewer-modal-rule1-title');
+      const r1DescEl = document.getElementById('viewer-modal-rule1-desc');
+      const r2TitleEl = document.getElementById('viewer-modal-rule2-title');
+      const r2DescEl = document.getElementById('viewer-modal-rule2-desc');
+
+      if (btnEl) btnEl.textContent = isEn ? '🌐 中文' : '🌐 English';
+      if (subEl) {
+        subEl.textContent = isEn
+          ? 'To keep the court clean and follow venue rental rules, please read and comply with the following:'
+          : '為維護良好的打球環境與場地租借規範，請球友務必閱讀並同意配合：';
+      }
+      if (r1TitleEl) {
+        r1TitleEl.textContent = isEn
+          ? '1. Please Take All Your Trash With You'
+          : '1. 垃圾需要自行帶走';
+      }
+      if (r1DescEl) {
+        r1DescEl.textContent = isEn
+          ? 'When leaving the court and resting area, please take all personal trash (drink bottles, cups, tissues, shuttlecock tube caps, etc.) with you. Do not leave any trash inside the venue.'
+          : '離開球場與休息區時，請務必將個人飲料瓶罐、衛生紙、球桶蓋等垃圾隨手自行帶走，切勿遺留在場內。';
+      }
+      if (r2TitleEl) {
+        r2TitleEl.textContent = isEn
+          ? '2. Fold Up Chairs & Place Them Neatly Against the Wall'
+          : '2. 折疊椅務必收起並靠牆擺放整齊';
+      }
+      if (r2DescEl) {
+        r2DescEl.textContent = isEn
+          ? 'After using the courtside folding chairs or before leaving after your games, please fold them up completely and place them neatly against the wall.'
+          : '使用完場邊折疊椅或打完球準備離場前，請務必將折疊椅收合起來，並集中靠牆擺放整齊。';
+      }
+    }
+
+    function toggleViewerModalRulesLang() {
+      viewerModalRulesLang = viewerModalRulesLang === 'zh' ? 'en' : 'zh';
+      renderViewerModalRulesLang();
+    }
+
+    function renderViewerSectionRulesLang() {
+      const isEn = viewerSectionRulesLang === 'en';
+      const btnEl = document.getElementById('viewer-sec-rules-lang-btn');
+      const r1TitleEl = document.getElementById('viewer-sec-rule1-title');
+      const r1DescEl = document.getElementById('viewer-sec-rule1-desc');
+      const r2TitleEl = document.getElementById('viewer-sec-rule2-title');
+      const r2DescEl = document.getElementById('viewer-sec-rule2-desc');
+
+      if (btnEl) btnEl.textContent = isEn ? '🌐 中文' : '🌐 English';
+      if (r1TitleEl) {
+        r1TitleEl.textContent = isEn
+          ? 'Please Take All Your Trash With You'
+          : '垃圾請務必自行帶走';
+      }
+      if (r1DescEl) {
+        r1DescEl.textContent = isEn
+          ? 'Please take all personal trash (drink cups, bottles, tissues, shuttlecock tube caps, etc.) with you. Do not leave any trash on the courts or in the resting area.'
+          : '請隨手將個人飲料杯罐、寶特瓶、衛生紙、球桶蓋等垃圾自行帶走，請勿遺留於球場或休息區。';
+      }
+      if (r2TitleEl) {
+        r2TitleEl.textContent = isEn
+          ? 'Fold Up Chairs & Place Them Neatly Against the Wall'
+          : '務必將折疊椅收起來靠牆擺放整齊';
+      }
+      if (r2DescEl) {
+        r2DescEl.textContent = isEn
+          ? 'After resting or before leaving the venue, please fold up all used folding chairs and place them neatly against the wall.'
+          : '休息結束或打完球離開前，請務必將使用過的折疊椅收合起來，並統一靠牆擺放整齊。';
+      }
+    }
+
+    function toggleViewerSectionRulesLang() {
+      viewerSectionRulesLang = viewerSectionRulesLang === 'zh' ? 'en' : 'zh';
+      renderViewerSectionRulesLang();
+    }
+
     function applyViewerRulesTheme() {
       const theme = VIEWER_RULES_THEMES[viewerRulesThemeIndex % VIEWER_RULES_THEMES.length];
       const cardEl = document.getElementById('viewer-rules-card');
@@ -2802,13 +2893,12 @@
     }
 
     function declineViewerRules() {
-      viewerRulesDeclineCount += 1;
       viewerRulesThemeIndex = (viewerRulesThemeIndex + 1) % VIEWER_RULES_THEMES.length;
       applyViewerRulesTheme();
       const hintEl = document.getElementById('viewer-rules-decline-hint');
       if (hintEl) {
         hintEl.classList.remove('hidden');
-        hintEl.innerHTML = `⚠️ 請點擊右側「<strong>✓ 同意（查看排點）</strong>」承諾帶走垃圾並收妥折疊椅，才能查看即時排點狀況喔！（提醒第 ${viewerRulesDeclineCount} 次）`;
+        hintEl.innerHTML = '⚠️ 請點擊右側「<strong>✓ 同意（查看排點）</strong>」承諾帶走垃圾並收妥折疊椅，才能查看即時排點狀況喔！';
       }
       const cardEl = document.getElementById('viewer-rules-card');
       if (cardEl) {
@@ -2845,6 +2935,8 @@
         viewerShell.classList.remove('hidden');
         viewerShell.classList.add('flex');
       }
+      renderViewerModalRulesLang();
+      renderViewerSectionRulesLang();
       if (!viewerRulesAccepted) {
         applyViewerRulesTheme();
         if (modalEl) {
