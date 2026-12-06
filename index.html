@@ -156,6 +156,66 @@
 
   <!-- ================= READ-ONLY VIEWER MODE SHELL (?mode=viewer) ================= -->
   <div id="viewer-mode-shell" class="hidden min-h-screen flex-col bg-slate-950 text-slate-100">
+    <!-- Viewer Mandatory Venue Rules Consent Modal (Blocks Board Until Agreed) -->
+    <div id="viewer-rules-consent-modal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/95 backdrop-blur-xl">
+      <div id="viewer-rules-card"
+        class="w-full max-w-md rounded-3xl border-2 border-cyan-400/70 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950 p-6 shadow-2xl shadow-cyan-950/60 transition-all duration-300 space-y-4">
+        <div class="text-center space-y-2">
+          <div id="viewer-rules-badge"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold">
+            <i class="fa-solid fa-bullhorn"></i>
+            <span>貓貓羽球・球館公約重要提醒</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-black text-white">查看即時排點前，請確認配合以下事項</h2>
+          <p class="text-xs text-slate-300">為維護良好的打球環境與場地租借規範，請球友務必閱讀並同意配合：</p>
+        </div>
+
+        <div class="space-y-3">
+          <div id="viewer-rule-item-1"
+            class="rounded-2xl bg-slate-950/75 border border-cyan-400/35 p-3.5 flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-base shrink-0">
+              🗑️
+            </div>
+            <div>
+              <div class="text-sm font-black text-white">1. 垃圾需要自行帶走</div>
+              <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+                離開球場與休息區時，請務必將個人飲料瓶罐、衛生紙、球桶蓋等垃圾隨手自行帶走，切勿遺留在場內。
+              </p>
+            </div>
+          </div>
+
+          <div id="viewer-rule-item-2"
+            class="rounded-2xl bg-slate-950/75 border border-cyan-400/35 p-3.5 flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-base shrink-0">
+              🪑
+            </div>
+            <div>
+              <div class="text-sm font-black text-white">2. 折疊椅務必收起並靠牆擺放整齊</div>
+              <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+                使用完場邊折疊椅或打完球準備離場前，請務必將折疊椅收合起來，並集中靠牆擺放整齊。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="viewer-rules-decline-hint"
+          class="hidden rounded-xl bg-black/40 border border-white/25 px-3.5 py-2.5 text-center text-xs font-extrabold text-white">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button type="button" onclick="declineViewerRules()"
+            class="py-2.5 px-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-slate-200 font-extrabold text-xs sm:text-sm transition active:scale-95">
+            不同意
+          </button>
+          <button type="button" onclick="acceptViewerRules()"
+            class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-emerald-950/60 transition active:scale-95">
+            ✓ 同意（查看排點）
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Viewer Top Header -->
     <header
       class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-cyan-500/30 px-3 sm:px-5 py-2.5 shadow-lg">
@@ -200,8 +260,13 @@
       </div>
     </header>
 
+    <!-- Viewer Locked Placeholder (Shown until user clicks 同意) -->
+    <div id="viewer-locked-placeholder" class="flex-1 flex items-center justify-center p-6 text-center text-sm text-slate-400">
+      請先閱讀並點擊「同意」球館公約視窗，即可查看即時排點狀況
+    </div>
+
     <!-- Viewer Main Content -->
-    <div class="flex-1 max-w-[1400px] w-full mx-auto p-3 sm:p-5 space-y-5">
+    <div id="viewer-main-content" class="hidden flex-1 max-w-[1400px] w-full mx-auto p-3 sm:p-5 space-y-5">
       <!-- Empty / Room Not Found Banner -->
       <div id="viewer-empty-room-banner"
         class="hidden rounded-2xl border border-amber-500/40 bg-amber-950/20 p-5 text-center space-y-2">
@@ -236,6 +301,36 @@
         </div>
         <div id="viewer-prep-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
           <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Viewer Section 2B: Venue Cleanliness & Folding Chair Reminder (Below Prep Area) -->
+      <section class="bg-amber-950/25 border border-amber-500/40 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center gap-2 pb-2.5 mb-3 border-b border-amber-500/20">
+          <i class="fa-solid fa-circle-exclamation text-amber-400 text-sm"></i>
+          <h2 class="text-sm sm:text-base font-extrabold text-amber-200">
+            球館環境與離場公約提醒（請球友共同配合）
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-slate-950/75 border border-amber-500/30 rounded-xl p-3 flex items-start gap-3">
+            <span class="text-lg leading-none mt-0.5">🗑️</span>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-white">垃圾請務必自行帶走</div>
+              <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-relaxed">
+                請隨手將個人飲料杯罐、寶特瓶、衛生紙、球桶蓋等垃圾自行帶走，請勿遺留於球場或休息區。
+              </p>
+            </div>
+          </div>
+          <div class="bg-slate-950/75 border border-amber-500/30 rounded-xl p-3 flex items-start gap-3">
+            <span class="text-lg leading-none mt-0.5">🪑</span>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-white">務必將折疊椅收起來靠牆擺放整齊</div>
+              <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 leading-relaxed">
+                休息結束或打完球離開前，請務必將使用過的折疊椅收合起來，並統一靠牆擺放整齊。
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1274,7 +1369,7 @@
         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
-              <i class="fa-solid fa-user-group"></i> 新增一組同場綁定（請點選 2 ～ 4 位已到場球友・依程度強→弱排列）
+              <i class="fa-solid fa-user-group"></i> 新增一組同場綁定（可選團主與已到場球友 2 ～ 4 人・團主置頂、其餘依強→弱排列）
             </span>
             <span id="binding-selected-count-badge"
               class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-bold">
@@ -1741,6 +1836,46 @@
     let viewerNetworkError = false;
     let viewerConnecting = false;
     let viewerRenderedQrKey = null;
+    let viewerRulesAccepted = false;
+    let viewerRulesThemeIndex = 0;
+    let viewerRulesDeclineCount = 0;
+    const VIEWER_RULES_THEMES = [
+      {
+        card: 'w-full max-w-md rounded-3xl border-2 border-cyan-400/70 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950 p-6 shadow-2xl shadow-cyan-950/60 transition-all duration-300 space-y-4',
+        badge: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold',
+        itemBorder: 'rounded-2xl bg-slate-950/75 border border-cyan-400/35 p-3.5 flex items-start gap-3'
+      },
+      {
+        card: 'w-full max-w-md rounded-3xl border-2 border-rose-400 bg-gradient-to-br from-rose-950 via-red-950 to-slate-900 p-6 shadow-2xl shadow-rose-950/80 transition-all duration-300 space-y-4',
+        badge: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/30 border border-rose-300/70 text-rose-100 text-xs font-extrabold',
+        itemBorder: 'rounded-2xl bg-slate-950/70 border border-rose-400/50 p-3.5 flex items-start gap-3'
+      },
+      {
+        card: 'w-full max-w-md rounded-3xl border-2 border-amber-400 bg-gradient-to-br from-amber-950 via-orange-950 to-slate-900 p-6 shadow-2xl shadow-amber-950/80 transition-all duration-300 space-y-4',
+        badge: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/30 border border-amber-300/70 text-amber-100 text-xs font-extrabold',
+        itemBorder: 'rounded-2xl bg-slate-950/70 border border-amber-400/50 p-3.5 flex items-start gap-3'
+      },
+      {
+        card: 'w-full max-w-md rounded-3xl border-2 border-violet-400 bg-gradient-to-br from-violet-950 via-purple-950 to-slate-900 p-6 shadow-2xl shadow-violet-950/80 transition-all duration-300 space-y-4',
+        badge: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/30 border border-violet-300/70 text-violet-100 text-xs font-extrabold',
+        itemBorder: 'rounded-2xl bg-slate-950/70 border border-violet-400/50 p-3.5 flex items-start gap-3'
+      },
+      {
+        card: 'w-full max-w-md rounded-3xl border-2 border-sky-400 bg-gradient-to-br from-sky-950 via-blue-950 to-slate-900 p-6 shadow-2xl shadow-sky-950/80 transition-all duration-300 space-y-4',
+        badge: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/30 border border-sky-300/70 text-sky-100 text-xs font-extrabold',
+        itemBorder: 'rounded-2xl bg-slate-950/70 border border-sky-400/50 p-3.5 flex items-start gap-3'
+      },
+      {
+        card: 'w-full max-w-md rounded-3xl border-2 border-fuchsia-400 bg-gradient-to-br from-fuchsia-950 via-pink-950 to-slate-900 p-6 shadow-2xl shadow-fuchsia-950/80 transition-all duration-300 space-y-4',
+        badge: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fuchsia-500/30 border border-fuchsia-300/70 text-fuchsia-100 text-xs font-extrabold',
+        itemBorder: 'rounded-2xl bg-slate-950/70 border border-fuchsia-400/50 p-3.5 flex items-start gap-3'
+      },
+      {
+        card: 'w-full max-w-md rounded-3xl border-2 border-lime-400 bg-gradient-to-br from-teal-950 via-emerald-950 to-slate-900 p-6 shadow-2xl shadow-emerald-950/80 transition-all duration-300 space-y-4',
+        badge: 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-500/25 border border-lime-300/70 text-lime-100 text-xs font-extrabold',
+        itemBorder: 'rounded-2xl bg-slate-950/70 border border-lime-400/50 p-3.5 flex items-start gap-3'
+      }
+    ];
 
     const DEFAULT_CAT_SVG = `
       <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2654,16 +2789,70 @@
       showToast(`正在連線開團碼【${code}】即時看板...`, 'info');
     }
 
+    function applyViewerRulesTheme() {
+      const theme = VIEWER_RULES_THEMES[viewerRulesThemeIndex % VIEWER_RULES_THEMES.length];
+      const cardEl = document.getElementById('viewer-rules-card');
+      const badgeEl = document.getElementById('viewer-rules-badge');
+      const item1El = document.getElementById('viewer-rule-item-1');
+      const item2El = document.getElementById('viewer-rule-item-2');
+      if (cardEl) cardEl.className = theme.card;
+      if (badgeEl) badgeEl.className = theme.badge;
+      if (item1El) item1El.className = theme.itemBorder;
+      if (item2El) item2El.className = theme.itemBorder;
+    }
+
+    function declineViewerRules() {
+      viewerRulesDeclineCount += 1;
+      viewerRulesThemeIndex = (viewerRulesThemeIndex + 1) % VIEWER_RULES_THEMES.length;
+      applyViewerRulesTheme();
+      const hintEl = document.getElementById('viewer-rules-decline-hint');
+      if (hintEl) {
+        hintEl.classList.remove('hidden');
+        hintEl.innerHTML = `⚠️ 請點擊右側「<strong>✓ 同意（查看排點）</strong>」承諾帶走垃圾並收妥折疊椅，才能查看即時排點狀況喔！（提醒第 ${viewerRulesDeclineCount} 次）`;
+      }
+      const cardEl = document.getElementById('viewer-rules-card');
+      if (cardEl) {
+        cardEl.classList.add('scale-[1.02]');
+        setTimeout(() => cardEl.classList.remove('scale-[1.02]'), 180);
+      }
+    }
+
+    function acceptViewerRules() {
+      viewerRulesAccepted = true;
+      const modalEl = document.getElementById('viewer-rules-consent-modal');
+      const placeholderEl = document.getElementById('viewer-locked-placeholder');
+      const mainContentEl = document.getElementById('viewer-main-content');
+      if (modalEl) {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+      }
+      if (placeholderEl) placeholderEl.classList.add('hidden');
+      if (mainContentEl) mainContentEl.classList.remove('hidden');
+      renderViewerMode();
+    }
+
     function enterViewerModeShell(roomCode) {
       isViewerMode = true;
       const masterHeader = document.getElementById('master-header');
       const masterMain = document.getElementById('master-main');
       const viewerShell = document.getElementById('viewer-mode-shell');
+      const modalEl = document.getElementById('viewer-rules-consent-modal');
+      const placeholderEl = document.getElementById('viewer-locked-placeholder');
+      const mainContentEl = document.getElementById('viewer-main-content');
       if (masterHeader) masterHeader.classList.add('hidden');
       if (masterMain) masterMain.classList.add('hidden');
       if (viewerShell) {
         viewerShell.classList.remove('hidden');
         viewerShell.classList.add('flex');
+      }
+      if (!viewerRulesAccepted) {
+        applyViewerRulesTheme();
+        if (modalEl) {
+          modalEl.classList.remove('hidden');
+          modalEl.classList.add('flex');
+        }
+        if (placeholderEl) placeholderEl.classList.remove('hidden');
+        if (mainContentEl) mainContentEl.classList.add('hidden');
       }
 
       const code = normalizeRoomCode(roomCode) || normalizeRoomCode(localStorage.getItem(ROOM_CODE_STORAGE_KEY)) || '';
@@ -3899,16 +4088,20 @@
       }
 
       const eligiblePlayers = state.players
-        .filter(p => !isHostPlayer(p) && p.checkedIn && !p.resting)
+        .filter(p => (isHostPlayer(p) || p.checkedIn) && !p.resting)
         .slice()
         .sort((a, b) => {
+          const aHost = isHostPlayer(a) ? 1 : 0;
+          const bHost = isHostPlayer(b) ? 1 : 0;
+          if (bHost !== aHost) return bHost - aHost;
           if ((b.level || 0) !== (a.level || 0)) return (b.level || 0) - (a.level || 0);
           return (a.name || '').localeCompare(b.name || '', 'zh-Hant');
         });
       if (eligiblePlayers.length === 0) {
-        pickerGrid.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-slate-500">目前沒有已到場的一般球員可供綁定</div>`;
+        pickerGrid.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-slate-500">目前沒有可供綁定的團主或已到場球友</div>`;
       } else {
         pickerGrid.innerHTML = eligiblePlayers.map(p => {
+          const isHost = isHostPlayer(p);
           const isPicked = bindingDraftPlayerIds.includes(p.id);
           const existingBg = (state.bindingGroups || []).find(bg => bg.enabled && (bg.playerIds || []).includes(p.id));
           const lvInfo = getLevelBadgeInfo(p.level);
@@ -3922,11 +4115,13 @@
               ? 'bg-amber-500/25 border-amber-400 text-white shadow'
               : existingBg
                 ? 'bg-slate-900/40 border-slate-800 text-slate-500 opacity-60 cursor-not-allowed'
-                : 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-200'
+                : isHost
+                  ? 'bg-amber-950/25 hover:bg-amber-950/45 border-amber-500/40 text-amber-100'
+                  : 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-200'
             }">
               <div class="truncate">
-                <div class="text-xs font-extrabold truncate">${isPicked ? '✓ ' : ''}${escapeHTML(p.name)}${renderSubtleFemaleMark(p)}</div>
-                <div class="text-[10px] text-slate-400 flex items-center gap-1">${p.timeSlot}・上${p.games}場 ${poolTag}</div>
+                <div class="text-xs font-extrabold truncate">${isPicked ? '✓ ' : ''}${isHost ? '👑 ' : ''}${escapeHTML(p.name)}${renderSubtleFemaleMark(p)}</div>
+                <div class="text-[10px] text-slate-400 flex items-center gap-1">${isHost ? '<span class="text-amber-300 font-bold">團主</span>' : p.timeSlot}・上${p.games}場 ${poolTag}</div>
               </div>
               <span class="text-[10px] px-1.5 py-0.2 rounded border font-bold shrink-0 ${lvInfo.classes}">${lvInfo.label}</span>
             </button>
@@ -4006,7 +4201,7 @@
             const locText = loc.status === 'COURT' ? `(${loc.label})` : loc.status === 'PREP' ? `(${loc.label})` : '(場下等待)';
             const lv = getLevelBadgeInfo(m.level);
             return `<span class="px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-white inline-flex items-center gap-1">
-              ${escapeHTML(m.name)} <span class="text-[10px] px-1 rounded border ${lv.classes}">${lv.label}</span>
+              ${isHostPlayer(m) ? '👑' : ''}${escapeHTML(m.name)} <span class="text-[10px] px-1 rounded border ${lv.classes}">${lv.label}</span>
               <span class="text-[10px] ${loc.status === 'WAIT' ? 'text-emerald-300' : 'text-amber-300'}">${locText}</span>
             </span>`;
           }).join('');
@@ -4079,8 +4274,10 @@
       readyBindGroups.forEach(bg => {
         const members = candidates.filter(c => bg.playerIds.includes(c.id));
         if (members.length === bg.playerIds.length) {
-          const avgEff = members.reduce((s, m) => s + getPlayerEffectiveGames(m), 0) / members.length;
-          const minLast = Math.min(...members.map(m => m.lastPlayedAt || 0));
+          const nonHostMembers = members.filter(m => !isHostPlayer(m));
+          const statMembers = nonHostMembers.length > 0 ? nonHostMembers : members;
+          const avgEff = statMembers.reduce((s, m) => s + getPlayerEffectiveGames(m), 0) / statMembers.length;
+          const minLast = Math.min(...statMembers.map(m => m.lastPlayedAt || 0));
           bindStatsMap.set(bg.id, { avgEff, minLast });
           members.forEach(m => playerBindMap.set(m.id, bg));
         }
@@ -4240,8 +4437,10 @@
         const members = cleanCandidates.filter(c => bg.playerIds.includes(c.id));
         const allIn = bg.playerIds.every(pid => fixedIds.has(pid) || cleanCandidates.some(c => c.id === pid));
         if (allIn && members.length > 0) {
-          const avgEff = members.reduce((s, m) => s + getPlayerEffectiveGames(m), 0) / members.length;
-          const minLast = Math.min(...members.map(m => m.lastPlayedAt || 0));
+          const nonHostMembers = members.filter(m => !isHostPlayer(m));
+          const statMembers = nonHostMembers.length > 0 ? nonHostMembers : members;
+          const avgEff = statMembers.reduce((s, m) => s + getPlayerEffectiveGames(m), 0) / statMembers.length;
+          const minLast = Math.min(...statMembers.map(m => m.lastPlayedAt || 0));
           bindStatsMap.set(bg.id, { avgEff, minLast });
           members.forEach(m => playerBindMap.set(m.id, bg));
         }
@@ -4355,11 +4554,15 @@
 
       // 1. 先篩選出符合基本條件與新手/普通分流的候選球友（排除暫時休息 tempBreak 的球友；若本組已有固定手動球友，僅從等待區選取其餘人選）
       const baseAvailable = state.players.filter(p => {
-        if (isHostPlayer(p)) return false;
-        if (!p.checkedIn) return false;
         if (p.resting) return false;
         if (p.tempBreak) return false;
-        if (!isPlayerEligibleInCurrentHour(p)) return false;
+        if (isHostPlayer(p)) {
+          const activeHostBg = getPlayerBindingGroup(p.id, true);
+          if (!activeHostBg) return false;
+        } else {
+          if (!p.checkedIn) return false;
+          if (!isPlayerEligibleInCurrentHour(p)) return false;
+        }
         if (!isPlayerInPoolType(p, poolType)) return false;
         if (fixedIdSet.has(p.id)) return false;
         const loc = getPlayerLocation(p.id);
@@ -5216,6 +5419,7 @@
             }
           }
         });
+        state.bindingSystemActive = state.bindingGroups.some(g => g && g.enabled);
       }
 
       state.matchLogs.unshift({
@@ -6033,7 +6237,7 @@
           bindStrip.classList.add('flex');
           bindStrip.innerHTML = visibleBinds.map(bg => {
             const members = bg.playerIds.map(id => getPlayerById(id)).filter(Boolean);
-            const names = members.map(m => escapeHTML(m.name)).join('＋');
+            const names = members.map(m => `${isHostPlayer(m) ? '👑' : ''}${escapeHTML(m.name)}`).join('＋');
             const locStatus = getBindingGroupLocationStatus(members);
             const modeText = bg.mode === 'FULL' ? '全場綁定' : '單次綁定';
             const effPool = getBindingGroupEffectivePool(bg);
@@ -6142,7 +6346,7 @@
       } else if (loc.status === 'PREP') {
         statusBadge = `<span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-[10px] font-bold">${loc.label}</span>`;
       } else if (isHost) {
-        statusBadge = `<span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold">僅手動排點</span>`;
+        statusBadge = `<span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold">${activeBg ? '綁定排點中' : '僅手動排點'}</span>`;
       } else if (!eligibleNow) {
         statusBadge = `<span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30 text-[10px] font-bold">非本時段</span>`;
       } else {
